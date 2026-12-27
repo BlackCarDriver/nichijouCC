@@ -1,0 +1,296 @@
+:root {
+  color-scheme: light;
+  --ink: #263b56;
+  --blue: #2869a4;
+  --footer-height: 48px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  color: var(--ink);
+  background: #8ac9fa;
+  font-family: 'Nunito', 'ZCOOL KuaiLe', 'Hiragino Maru Gothic ProN', 'PingFang SC', system-ui, sans-serif;
+}
+
+body.is-home {
+  overflow: hidden;
+}
+
+.app-shell {
+  position: relative;
+  min-height: 100dvh;
+  isolation: isolate;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 3px solid #173e63;
+  outline-offset: 3px;
+}
+
+.brand-layer {
+  position: absolute;
+  z-index: 40;
+  top: 2.5%;
+  left: 8.2%;
+  display: block;
+  width: min(16.6vw, 24dvh);
+  text-decoration: none;
+}
+
+.brand-layer img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.nav-layer {
+  position: absolute;
+  z-index: 50;
+  top: 3.3%;
+  right: 2.2%;
+  display: flex;
+  align-items: center;
+  padding: 9px 16px;
+  border: 1px solid rgb(255 255 255 / 82%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 90%);
+  box-shadow: 0 5px 18px rgb(44 62 80 / 12%);
+  color: #667180;
+  font-size: 20px;
+  font-weight: 800;
+  white-space: nowrap;
+  backdrop-filter: blur(10px);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 25px;
+  border: 0;
+  border-radius: 999px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-decoration: none;
+}
+
+.nav-link[aria-current='page'] {
+  color: var(--blue);
+}
+
+.nav-link[aria-current='page']::after {
+  position: absolute;
+  right: 17%;
+  bottom: 1px;
+  left: 17%;
+  height: 3px;
+  border-radius: 2px;
+  background: #4c91cf;
+  content: '';
+}
+
+@media (hover: hover) {
+  .nav-link {
+    transition: background-color 0.16s ease;
+  }
+
+  .nav-link:hover {
+    background-color: #e5f2fc;
+  }
+}
+
+.nav-icon {
+  width: 23px;
+  height: 23px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.3;
+}
+
+.nav-divider {
+  width: 1px;
+  height: 20px;
+  background: #c5c8cb;
+}
+
+.scene-footer {
+  display: flex;
+  height: var(--footer-height);
+  align-items: center;
+  justify-content: flex-start;
+  gap: 18px;
+  padding: 5px 26px;
+  border-top: 1px solid rgb(255 255 255 / 72%);
+  color: #65707b;
+  background: rgb(255 255 255 / 68%);
+  font-size: 15px;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+}
+
+.scene-footer--overlay {
+  position: absolute;
+  z-index: 55;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.footer-copy {
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+
+.footer-brand {
+  color: #344b64;
+  font-size: 19px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.footer-note {
+  margin-left: 16px;
+  padding-left: 16px;
+  border-left: 1px solid #aab0b6;
+  font-family: 'ZCOOL KuaiLe', 'Hiragino Maru Gothic ProN', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+
+@media (max-width: 1050px), (max-height: 680px) {
+  :root {
+    --footer-height: 44px;
+  }
+
+  .nav-layer {
+    top: 3%;
+    right: 3%;
+    padding: 5px 8px;
+    font-size: 15px;
+  }
+
+  .nav-link {
+    min-height: 36px;
+    gap: 6px;
+    padding: 0 13px;
+  }
+
+  .scene-footer {
+    padding-inline: 18px;
+  }
+
+  .footer-brand {
+    font-size: 15px;
+  }
+
+  .footer-note {
+    margin-left: 9px;
+    padding-left: 9px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 600px), (max-height: 480px) {
+  :root {
+    --footer-height: 42px;
+  }
+
+  .brand-layer {
+    top: 2.2%;
+    left: 3%;
+    width: min(24vw, 112px, 21dvh);
+  }
+
+  .nav-layer {
+    top: 2.5%;
+    right: 2%;
+    gap: 0;
+    padding: 4px;
+  }
+
+  .nav-link {
+    width: 35px;
+    min-height: 34px;
+    padding: 0;
+  }
+
+  .nav-link .nav-label {
+    display: none;
+  }
+
+  .nav-link[aria-current='page']::after {
+    right: 21%;
+    bottom: 0;
+    left: 21%;
+    height: 2px;
+  }
+
+  .nav-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .nav-divider {
+    height: 16px;
+  }
+
+  .scene-footer {
+    gap: 8px;
+    padding: 4px 10px;
+  }
+
+  .footer-brand {
+    font-size: 13px;
+  }
+
+  .footer-note {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

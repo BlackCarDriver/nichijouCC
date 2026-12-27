@@ -1,0 +1,434 @@
+:root {
+  color-scheme: light;
+  --ink: #263b56;
+  --blue: #2869a4;
+  --footer-height: 48px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body.blog-page {
+  display: flex;
+  min-width: 320px;
+  min-height: 100dvh;
+  flex-direction: column;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 88% 6%, rgb(153 214 255 / 60%), transparent 32%),
+    radial-gradient(circle at 7% 32%, rgb(255 226 184 / 55%), transparent 30%),
+    linear-gradient(180deg, #eef8ff 0%, #fbf6ec 52%, #f6ecdf 100%);
+  font-family: 'Nunito', 'ZCOOL KuaiLe', 'Hiragino Maru Gothic ProN', 'PingFang SC', system-ui, sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 3px solid #173e63;
+  outline-offset: 3px;
+}
+
+.brand-layer {
+  position: absolute;
+  z-index: 40;
+  top: 2.5%;
+  left: 8.2%;
+  display: block;
+  width: min(16.6vw, 24dvh);
+  text-decoration: none;
+}
+
+.brand-layer img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.nav-layer {
+  position: absolute;
+  z-index: 50;
+  top: 3.3%;
+  right: 2.2%;
+  display: flex;
+  align-items: center;
+  padding: 9px 16px;
+  border: 1px solid rgb(255 255 255 / 82%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 90%);
+  box-shadow: 0 5px 18px rgb(44 62 80 / 12%);
+  color: #667180;
+  font-size: 20px;
+  font-weight: 800;
+  white-space: nowrap;
+  backdrop-filter: blur(10px);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 25px;
+  border: 0;
+  border-radius: 999px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-decoration: none;
+}
+
+.nav-link[aria-current='page'] {
+  color: var(--blue);
+}
+
+.nav-link[aria-current='page']::after {
+  position: absolute;
+  right: 17%;
+  bottom: 1px;
+  left: 17%;
+  height: 3px;
+  border-radius: 2px;
+  background: #4c91cf;
+  content: '';
+}
+
+@media (hover: hover) {
+  .nav-link {
+    transition: background-color 0.16s ease;
+  }
+
+  .nav-link:hover {
+    background-color: #e5f2fc;
+  }
+}
+
+.nav-icon {
+  width: 23px;
+  height: 23px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.3;
+}
+
+.nav-divider {
+  width: 1px;
+  height: 20px;
+  background: #c5c8cb;
+}
+
+.blog-shell {
+  width: min(800px, calc(100% - 40px));
+  flex: 1;
+  margin: 0 auto;
+  padding: clamp(225px, 25vh, 285px) 0 64px;
+}
+
+.post-article {
+  padding: clamp(26px, 4vw, 46px);
+  border: 1px solid rgb(255 255 255 / 88%);
+  border-radius: 28px;
+  background: rgb(255 255 255 / 78%);
+  box-shadow: 0 14px 34px rgb(58 95 128 / 11%);
+  backdrop-filter: blur(10px);
+}
+
+.post-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 24px;
+  color: #3c76a8;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .post-back:hover {
+    color: #23496e;
+  }
+}
+
+.post-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #8193a3;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.post-tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: #3373a8;
+  background: #e3f2fd;
+  font-weight: 800;
+}
+
+.post-article h1 {
+  margin: 16px 0 14px;
+  color: #23496e;
+  font-family: 'ZCOOL KuaiLe', 'Hiragino Maru Gothic ProN', sans-serif;
+  font-size: clamp(32px, 4.2vw, 46px);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.post-lead {
+  margin: 0 0 28px;
+  padding-bottom: 24px;
+  border-bottom: 1px dashed rgb(60 118 168 / 26%);
+  color: #5d7286;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.post-content section + section {
+  margin-top: 26px;
+}
+
+.post-content h2 {
+  margin: 0 0 10px;
+  color: #2c4c6b;
+  font-family: 'ZCOOL KuaiLe', 'Hiragino Maru Gothic ProN', sans-serif;
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.post-content p {
+  margin: 0 0 14px;
+  color: #53697d;
+  font-size: 16px;
+  line-height: 2;
+}
+
+.post-content p:last-child {
+  margin-bottom: 0;
+}
+
+.post-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px dashed rgb(60 118 168 / 26%);
+}
+
+.post-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 22px;
+  border: 1px solid rgb(255 255 255 / 86%);
+  border-radius: 999px;
+  color: #fff;
+  background: #5b9fd8;
+  box-shadow: 0 8px 18px rgb(65 120 168 / 20%);
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.post-button--ghost {
+  color: #3c76a8;
+  background: rgb(255 255 255 / 74%);
+}
+
+@media (hover: hover) {
+  .post-button:hover {
+    background: #4a90cc;
+    transform: translateY(-2px);
+  }
+
+  .post-button--ghost:hover {
+    background: #fff;
+  }
+}
+
+.scene-footer {
+  display: flex;
+  height: var(--footer-height);
+  align-items: center;
+  justify-content: flex-start;
+  gap: 18px;
+  margin-top: auto;
+  padding: 5px 26px;
+  border-top: 1px solid rgb(255 255 255 / 72%);
+  color: #65707b;
+  background: rgb(255 255 255 / 68%);
+  font-size: 15px;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+}
+
+.footer-copy {
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+
+.footer-brand {
+  color: #344b64;
+  font-size: 19px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.footer-note {
+  margin-left: 16px;
+  padding-left: 16px;
+  border-left: 1px solid #aab0b6;
+  font-family: 'ZCOOL KuaiLe', 'Hiragino Maru Gothic ProN', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+@media (max-width: 1050px), (max-height: 680px) {
+  :root {
+    --footer-height: 44px;
+  }
+
+  .nav-layer {
+    top: 3%;
+    right: 3%;
+    padding: 5px 8px;
+    font-size: 15px;
+  }
+
+  .nav-link {
+    min-height: 36px;
+    gap: 6px;
+    padding: 0 13px;
+  }
+
+  .scene-footer {
+    padding-inline: 18px;
+  }
+
+  .footer-brand {
+    font-size: 15px;
+  }
+
+  .footer-note {
+    margin-left: 9px;
+    padding-left: 9px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 860px) {
+  .blog-shell {
+    padding-top: 150px;
+  }
+}
+
+@media (max-width: 600px), (max-height: 480px) {
+  :root {
+    --footer-height: 42px;
+  }
+
+  .brand-layer {
+    top: 2.2%;
+    left: 3%;
+    width: min(24vw, 112px, 21dvh);
+  }
+
+  .nav-layer {
+    top: 2.5%;
+    right: 2%;
+    gap: 0;
+    padding: 4px;
+  }
+
+  .nav-link {
+    width: 35px;
+    min-height: 34px;
+    padding: 0;
+  }
+
+  .nav-link .nav-label {
+    display: none;
+  }
+
+  .nav-link[aria-current='page']::after {
+    right: 21%;
+    bottom: 0;
+    left: 21%;
+    height: 2px;
+  }
+
+  .nav-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .nav-divider {
+    height: 16px;
+  }
+
+  .scene-footer {
+    gap: 8px;
+    padding: 4px 10px;
+  }
+
+  .footer-brand {
+    font-size: 13px;
+  }
+
+  .footer-note {
+    margin-left: 8px;
+    padding-left: 8px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .blog-shell {
+    width: calc(100% - 28px);
+    padding: 108px 0 42px;
+  }
+
+  .post-article {
+    padding: 22px 20px;
+    border-radius: 22px;
+  }
+
+  .post-lead {
+    font-size: 15px;
+  }
+
+  .post-content p {
+    font-size: 15px;
+  }
+}

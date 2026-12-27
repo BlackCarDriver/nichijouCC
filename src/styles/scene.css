@@ -1,0 +1,177 @@
+.scene {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #8ac9fa;
+}
+
+.scene-stage {
+  position: absolute;
+  inset: 0;
+}
+
+.layer {
+  position: absolute;
+}
+
+img.layer {
+  pointer-events: none;
+}
+
+.outside-layer,
+.classroom-layer {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.outside-layer {
+  object-fit: cover;
+}
+
+.classroom-layer {
+  z-index: 5;
+  height: 112%;
+}
+
+/* 水上麻衣站在右侧窗边，位于坐姿角色之后、黑猫之前。 */
+.character-mai {
+  z-index: 15;
+  right: 2.7%;
+  bottom: var(--footer-height);
+  width: min(21.6vw, 32.76dvh);
+  height: auto;
+}
+
+/* 两位坐姿角色拆成独立素材，按原合成图坐标系定位。 */
+.seated-layer {
+  z-index: 20;
+  bottom: max(0px, var(--footer-height) - min(3.4vw, 5dvh));
+  left: 51%;
+  width: min(62vw, 96dvh);
+  aspect-ratio: 3 / 2;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.seated-girl {
+  position: absolute;
+  display: block;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+}
+
+.seated-girl--blue {
+  top: 39.0625%;
+  left: 9.83073%;
+  width: 38.67188%;
+}
+
+.seated-girl--brown {
+  top: 35.44922%;
+  left: 52.86458%;
+  width: 37.69531%;
+}
+
+.character-main {
+  z-index: 36;
+  bottom: -6.5%;
+  left: -6%;
+  width: min(43vw, 65dvh);
+}
+
+.character-cat {
+  z-index: 35;
+  right: -2.5%;
+  top: calc(100% - min(26vw, 39dvh));
+  width: min(24vw, 36dvh);
+}
+
+.title-layer {
+  z-index: 45;
+  top: 14.5%;
+  left: 50%;
+  width: max-content;
+  font-size: min(4.4vw, 7dvh, 76px);
+  text-align: center;
+  transform: translateX(-50%) rotate(-5deg);
+  pointer-events: none;
+}
+
+.title-layer h1 {
+  margin: 0;
+  color: #23496e;
+  font-family: 'ZCOOL KuaiLe', 'Hiragino Maru Gothic ProN', sans-serif;
+  font-size: inherit;
+  font-weight: 400;
+  line-height: 1.2;
+  text-shadow: 1px 3px 0 rgb(255 255 255 / 38%);
+}
+
+.title-rule {
+  display: block;
+  width: 5em;
+  height: auto;
+  margin: -0.05em auto 0.05em;
+  fill: #ffe5a4;
+}
+
+.title-layer p {
+  max-width: 100%;
+  margin: 0 auto;
+  color: #2d4d6d;
+  font-family: 'ZCOOL KuaiLe', 'Hiragino Maru Gothic ProN', sans-serif;
+  font-size: 0.39em;
+  font-weight: 400;
+  line-height: 1.65;
+  text-shadow: 1px 2px 0 rgb(255 255 255 / 54%);
+}
+
+@media (max-width: 1050px), (max-height: 680px) {
+  .title-layer {
+    top: max(16%, 72px);
+  }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .outside-layer {
+    object-position: 67% center;
+  }
+
+  .title-layer {
+    top: 17%;
+    font-size: min(9.5vw, 5.5dvh);
+  }
+
+  .seated-layer {
+    left: 50%;
+    width: min(110vw, 90dvh);
+  }
+
+  .character-mai {
+    right: 1%;
+    width: min(41.4vw, 27dvh);
+  }
+
+  .character-main {
+    bottom: -1%;
+    left: calc(19vw - 23dvh);
+    width: 51dvh;
+  }
+
+  .character-cat {
+    top: calc(100% - var(--footer-height) - 26vw);
+    right: -5%;
+    width: 29vw;
+  }
+}
+
+@media (max-aspect-ratio: 1/1) and (max-width: 600px) {
+  .title-layer p {
+    font-size: 0.44em;
+  }
+}
