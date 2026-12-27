@@ -65,9 +65,9 @@ public/
   blogs/                 所有博客 HTML 与详情页共享样式
     post.css             博客详情页共享样式
     _template.html       新博客 HTML 模板
-    hello-nichijou.html
-    classroom-layers.html
-    sakamoto-report.html
+    ai-learn-new-field.html
+    claude-money-2027.html
+    ai-smarter-than-you.html
 ```
 
 ## 首页图层顺序
