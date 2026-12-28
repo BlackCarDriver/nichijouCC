@@ -8,6 +8,37 @@
     linear-gradient(180deg, #eef8ff 0%, #fbf6ec 52%, #f6ecdf 100%);
 }
 
+.blog-page-root {
+  position: relative;
+  background: #f7f4ec;
+}
+
+.blog-backdrop {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.blog-page-root::before {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(250 253 255 / 28%), rgb(255 252 247 / 42%));
+  content: '';
+  pointer-events: none;
+}
+
+.blog-page-root > .page-content,
+.blog-page-root > .scene-footer {
+  position: relative;
+  z-index: 2;
+}
+
 .page-content {
   width: min(1080px, calc(100% - 40px));
   flex: 1;

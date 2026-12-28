@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { blogList } from '../content/blogList'
 import SiteFooter from '../components/SiteFooter'
+import { images } from '../config/assets'
 
 export default function BlogPage() {
   useEffect(() => {
@@ -8,7 +9,12 @@ export default function BlogPage() {
   }, [])
 
   return (
-    <div className="page-root">
+    <div className="page-root blog-page-root">
+      <div
+        className="blog-backdrop"
+        style={{ backgroundImage: `url(${images.outside})` }}
+        aria-hidden="true"
+      />
       <main className="page-content">
         <section className="page-intro">
           <p className="page-kicker">NICHIJOU BLOG</p>
